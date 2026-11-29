@@ -20,7 +20,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - run: make check
+      # Under beat (cdowin/signalandecho#346): a line every 10s, a cap, one final line.
+      - name: make check
+        uses: cdowin/.github/actions/beat@ci-v4
+        with:
+          run: make check
+          name: make check
+          cap: 120
   gate:
     needs: [verify]
     if: always()
